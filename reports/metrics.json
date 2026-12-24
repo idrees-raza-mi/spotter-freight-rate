@@ -1,0 +1,596 @@
+{
+  "data_facts": {
+    "train_rows": 48000,
+    "train_dates": [
+      "2025-01-01",
+      "2025-10-31"
+    ],
+    "validation_rows": 12000,
+    "validation_dates": [
+      "2025-11-01",
+      "2025-12-31"
+    ],
+    "corr_rate_distance": 0.909,
+    "weight_negative": {
+      "train": 292,
+      "validation": 145
+    },
+    "weight_missing": {
+      "train": 300,
+      "validation": 165
+    },
+    "weight_min": -47500.0,
+    "market_index_missing": {
+      "train": 374,
+      "validation": 249
+    },
+    "market_index_spread_within_day": 0.025,
+    "market_index_spread_between_days": 0.167,
+    "validation_loads_per_december_day_min": 163,
+    "rate_max": 25533.0,
+    "rate_min": 57.22,
+    "outliers_dropped": 677,
+    "outliers_too_high": 340,
+    "outliers_too_low": 337,
+    "outlier_ratio_range_high": [
+      2.15,
+      5.42
+    ],
+    "outlier_ratio_range_low": [
+      0.16,
+      0.47
+    ],
+    "normal_ratio_p01_p99": [
+      0.89,
+      1.12
+    ],
+    "coordinate_pairs_per_city_max": 1,
+    "cities_train": 64,
+    "cities_validation": 72,
+    "new_cities": [
+      "Allentown",
+      "Charlotte",
+      "Chicago",
+      "Jackson",
+      "Knoxville",
+      "Laredo",
+      "Norfolk",
+      "San Diego"
+    ],
+    "median_rpm_by_equipment": {
+      "Dry Van": 2.05,
+      "Flatbed": 2.22,
+      "Reefer": 2.31
+    },
+    "median_rpm_by_distance": {
+      "under 250 mi": 2.74,
+      "250-2,500 mi": 2.14,
+      "over 2,500 mi": 1.87
+    },
+    "quarter_end_rise_pct": {
+      "March": 4.01,
+      "June": 2.79,
+      "September": 2.4
+    }
+  },
+  "time_split": {
+    "fit_rows": 38477,
+    "fit_rows_dropped_as_outliers": 533,
+    "test_rows": 9523,
+    "test_rows_flagged_as_outliers": 144,
+    "test_rows_unseen_lane": 22,
+    "models": {
+      "Baseline 1: one rate per mile x distance": {
+        "all_rows": {
+          "rows": 9523,
+          "mae": 256.95,
+          "mape": 11.63,
+          "rmse": 684.25
+        },
+        "clean_rows": {
+          "rows": 9379,
+          "mae": 203.69,
+          "mape": 9.27,
+          "rmse": 295.92
+        },
+        "seen_lane_clean": {
+          "rows": 9357,
+          "mae": 203.61,
+          "mape": 9.27,
+          "rmse": 295.76
+        },
+        "unseen_lane_clean": {
+          "rows": 22,
+          "mae": 235.09,
+          "mape": 9.15,
+          "rmse": 360.32
+        },
+        "september_clean": {
+          "rows": 4606,
+          "mae": 212.33,
+          "mape": 9.53,
+          "rmse": 308.4
+        },
+        "october_clean": {
+          "rows": 4773,
+          "mae": 195.34,
+          "mape": 9.01,
+          "rmse": 283.37
+        }
+      },
+      "Baseline 2: lane rate per mile x distance": {
+        "all_rows": {
+          "rows": 9523,
+          "mae": 137.48,
+          "mape": 5.95,
+          "rmse": 638.79
+        },
+        "clean_rows": {
+          "rows": 9379,
+          "mae": 82.05,
+          "mape": 3.46,
+          "rmse": 118.39
+        },
+        "seen_lane_clean": {
+          "rows": 9357,
+          "mae": 82.07,
+          "mape": 3.46,
+          "rmse": 118.43
+        },
+        "unseen_lane_clean": {
+          "rows": 22,
+          "mae": 73.48,
+          "mape": 3.22,
+          "rmse": 99.74
+        },
+        "september_clean": {
+          "rows": 4606,
+          "mae": 83.51,
+          "mape": 3.5,
+          "rmse": 121.4
+        },
+        "october_clean": {
+          "rows": 4773,
+          "mae": 80.63,
+          "mape": 3.41,
+          "rmse": 115.42
+        }
+      },
+      "LightGBM model (final)": {
+        "all_rows": {
+          "rows": 9523,
+          "mae": 106.34,
+          "mape": 4.62,
+          "rmse": 633.62
+        },
+        "clean_rows": {
+          "rows": 9379,
+          "mae": 50.44,
+          "mape": 2.13,
+          "rmse": 72.28
+        },
+        "seen_lane_clean": {
+          "rows": 9357,
+          "mae": 50.43,
+          "mape": 2.13,
+          "rmse": 72.27
+        },
+        "unseen_lane_clean": {
+          "rows": 22,
+          "mae": 53.76,
+          "mape": 2.23,
+          "rmse": 78.49
+        },
+        "september_clean": {
+          "rows": 4606,
+          "mae": 33.06,
+          "mape": 1.41,
+          "rmse": 48.09
+        },
+        "october_clean": {
+          "rows": 4773,
+          "mae": 67.21,
+          "mape": 2.82,
+          "rmse": 89.64
+        }
+      },
+      "LightGBM + quote_signal (rejected)": {
+        "all_rows": {
+          "rows": 9523,
+          "mae": 99.67,
+          "mape": 4.35,
+          "rmse": 632.26
+        },
+        "clean_rows": {
+          "rows": 9379,
+          "mae": 43.72,
+          "mape": 1.86,
+          "rmse": 64.17
+        },
+        "seen_lane_clean": {
+          "rows": 9357,
+          "mae": 43.71,
+          "mape": 1.86,
+          "rmse": 64.17
+        },
+        "unseen_lane_clean": {
+          "rows": 22,
+          "mae": 45.74,
+          "mape": 1.9,
+          "rmse": 63.34
+        },
+        "september_clean": {
+          "rows": 4606,
+          "mae": 27.77,
+          "mape": 1.18,
+          "rmse": 41.46
+        },
+        "october_clean": {
+          "rows": 4773,
+          "mae": 59.1,
+          "mape": 2.52,
+          "rmse": 80.2
+        }
+      }
+    }
+  },
+  "cold_start": {
+    "hidden_cities": [
+      "Kansas City",
+      "Madison",
+      "Providence",
+      "San Francisco",
+      "St. Louis",
+      "Washington"
+    ],
+    "hidden_lanes_15pct": {
+      "Baseline 2: lane rate per mile x distance": {
+        "rows": 1291,
+        "mae": 78.83,
+        "mape": 3.6,
+        "rmse": 107.47
+      },
+      "LightGBM model (final)": {
+        "rows": 1291,
+        "mae": 51.62,
+        "mape": 2.22,
+        "rmse": 72.82
+      }
+    },
+    "hidden_cities_6": {
+      "Baseline 2: lane rate per mile x distance": {
+        "rows": 1116,
+        "mae": 82.76,
+        "mape": 3.37,
+        "rmse": 116.65
+      },
+      "LightGBM model (final)": {
+        "rows": 1116,
+        "mae": 57.8,
+        "mape": 2.27,
+        "rmse": 85.46
+      }
+    }
+  },
+  "quote_signal_by_month": [
+    {
+      "month": 1,
+      "set": "train",
+      "corr_with_typical": 0.933,
+      "corr_with_rate": 0.996
+    },
+    {
+      "month": 2,
+      "set": "train",
+      "corr_with_typical": 0.93,
+      "corr_with_rate": 0.996
+    },
+    {
+      "month": 3,
+      "set": "train",
+      "corr_with_typical": 0.926,
+      "corr_with_rate": 0.997
+    },
+    {
+      "month": 4,
+      "set": "train",
+      "corr_with_typical": -0.923,
+      "corr_with_rate": -0.993
+    },
+    {
+      "month": 5,
+      "set": "train",
+      "corr_with_typical": -0.928,
+      "corr_with_rate": -0.994
+    },
+    {
+      "month": 6,
+      "set": "train",
+      "corr_with_typical": 0.933,
+      "corr_with_rate": 0.997
+    },
+    {
+      "month": 7,
+      "set": "train",
+      "corr_with_typical": -0.922,
+      "corr_with_rate": -0.994
+    },
+    {
+      "month": 8,
+      "set": "train",
+      "corr_with_typical": -0.021,
+      "corr_with_rate": -0.02
+    },
+    {
+      "month": 9,
+      "set": "train",
+      "corr_with_typical": 0.934,
+      "corr_with_rate": 0.997
+    },
+    {
+      "month": 10,
+      "set": "train",
+      "corr_with_typical": -0.927,
+      "corr_with_rate": -0.994
+    },
+    {
+      "month": 11,
+      "set": "validation",
+      "corr_with_typical": -0.004
+    },
+    {
+      "month": 12,
+      "set": "validation",
+      "corr_with_typical": -0.016
+    }
+  ],
+  "final": {
+    "training_rows": 48000,
+    "training_rows_dropped_as_outliers": 677,
+    "validation_rows": 12000,
+    "validation_rows_unseen_lane": 1465,
+    "validation_rows_with_new_city": 1447,
+    "validation_prediction_min": 194.82,
+    "validation_prediction_max": 7091.54,
+    "feature_importance_gain": {
+      "log_distance": 0.6332,
+      "equipment": 0.2006,
+      "weight": 0.0428,
+      "lane_premium": 0.0353,
+      "market_index": 0.0331,
+      "quarter": 0.0202,
+      "days_to_quarter_end": 0.0144,
+      "pickup_premium": 0.0107,
+      "delivery_premium": 0.0097
+    }
+  },
+  "december": {
+    "submitted": [
+      {
+        "date": "2025-12-01",
+        "predicted_rate": 824.11
+      },
+      {
+        "date": "2025-12-02",
+        "predicted_rate": 833.12
+      },
+      {
+        "date": "2025-12-03",
+        "predicted_rate": 842.47
+      },
+      {
+        "date": "2025-12-04",
+        "predicted_rate": 847.65
+      },
+      {
+        "date": "2025-12-05",
+        "predicted_rate": 844.07
+      },
+      {
+        "date": "2025-12-06",
+        "predicted_rate": 835.44
+      },
+      {
+        "date": "2025-12-07",
+        "predicted_rate": 827.57
+      },
+      {
+        "date": "2025-12-08",
+        "predicted_rate": 828.51
+      },
+      {
+        "date": "2025-12-09",
+        "predicted_rate": 837.09
+      },
+      {
+        "date": "2025-12-10",
+        "predicted_rate": 847.19
+      },
+      {
+        "date": "2025-12-11",
+        "predicted_rate": 851.35
+      },
+      {
+        "date": "2025-12-12",
+        "predicted_rate": 848.44
+      },
+      {
+        "date": "2025-12-13",
+        "predicted_rate": 841.52
+      },
+      {
+        "date": "2025-12-14",
+        "predicted_rate": 833.74
+      },
+      {
+        "date": "2025-12-15",
+        "predicted_rate": 834.91
+      },
+      {
+        "date": "2025-12-16",
+        "predicted_rate": 842.65
+      },
+      {
+        "date": "2025-12-17",
+        "predicted_rate": 852.34
+      },
+      {
+        "date": "2025-12-18",
+        "predicted_rate": 858.69
+      },
+      {
+        "date": "2025-12-19",
+        "predicted_rate": 853.58
+      },
+      {
+        "date": "2025-12-20",
+        "predicted_rate": 847.27
+      },
+      {
+        "date": "2025-12-21",
+        "predicted_rate": 840.3
+      },
+      {
+        "date": "2025-12-22",
+        "predicted_rate": 840.2
+      },
+      {
+        "date": "2025-12-23",
+        "predicted_rate": 848.69
+      },
+      {
+        "date": "2025-12-24",
+        "predicted_rate": 861.85
+      },
+      {
+        "date": "2025-12-25",
+        "predicted_rate": 865.68
+      },
+      {
+        "date": "2025-12-26",
+        "predicted_rate": 862.89
+      },
+      {
+        "date": "2025-12-27",
+        "predicted_rate": 853.51
+      },
+      {
+        "date": "2025-12-28",
+        "predicted_rate": 847.82
+      },
+      {
+        "date": "2025-12-29",
+        "predicted_rate": 851.57
+      },
+      {
+        "date": "2025-12-30",
+        "predicted_rate": 858.34
+      },
+      {
+        "date": "2025-12-31",
+        "predicted_rate": 869.97
+      }
+    ],
+    "market_index_used": [
+      0.8335,
+      0.9147,
+      0.9944,
+      1.025,
+      0.9749,
+      0.8898,
+      0.8295,
+      0.84,
+      0.916,
+      1.0006,
+      1.025,
+      0.9816,
+      0.8983,
+      0.8397,
+      0.8487,
+      0.9211,
+      1.0044,
+      1.0342,
+      0.989,
+      0.9037,
+      0.8449,
+      0.86,
+      0.9299,
+      1.0155,
+      1.0455,
+      0.9973,
+      0.9142,
+      0.858,
+      0.8701,
+      0.9443,
+      1.029
+    ],
+    "market_index_fixed_value": 0.9211,
+    "with_market_index_fixed": [
+      833.16,
+      833.24,
+      834.15,
+      836.47,
+      837.23,
+      837.41,
+      837.5,
+      836.73,
+      837.21,
+      837.87,
+      840.11,
+      841.57,
+      843.05,
+      842.02,
+      842.83,
+      842.65,
+      842.96,
+      846.22,
+      846.31,
+      848.57,
+      848.27,
+      847.16,
+      847.58,
+      851.03,
+      852.02,
+      853.48,
+      853.63,
+      854.84,
+      855.71,
+      856.92,
+      858.26
+    ],
+    "model_without_market_index": [
+      832.84,
+      830.81,
+      832.62,
+      842.58,
+      846.85,
+      847.98,
+      842.77,
+      835.98,
+      834.68,
+      836.43,
+      844.51,
+      851.9,
+      853.17,
+      847.02,
+      841.92,
+      840.47,
+      841.7,
+      851.3,
+      855.78,
+      858.51,
+      853.2,
+      846.4,
+      844.43,
+      849.81,
+      856.56,
+      864.85,
+      866.27,
+      860.31,
+      855.35,
+      854.34,
+      856.33
+    ]
+  },
+  "seconds": 11.5
+}

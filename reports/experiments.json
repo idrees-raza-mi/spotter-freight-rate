@@ -1,0 +1,168 @@
+{
+  "calendar": [
+    {
+      "split": "Train Jan-Aug, test Sep-Oct (main split)",
+      "variant": "Free (no constraint)",
+      "rows": 9379,
+      "mae": 43.75,
+      "mape": 1.85,
+      "rmse": 63.1,
+      "bias_pct": 1.36
+    },
+    {
+      "split": "Train Jan-Aug, test Sep-Oct (main split)",
+      "variant": "Date x equipment only (final)",
+      "rows": 9379,
+      "mae": 50.44,
+      "mape": 2.13,
+      "rmse": 72.28,
+      "bias_pct": 1.46
+    },
+    {
+      "split": "Train Jan-Aug, test Sep-Oct (main split)",
+      "variant": "Date x equipment only + straight-line trend",
+      "rows": 9379,
+      "mae": 34.76,
+      "mape": 1.5,
+      "rmse": 50.18,
+      "bias_pct": -0.53
+    },
+    {
+      "split": "Train Jan-Apr, test May-Jun (like the real task)",
+      "variant": "Free (no constraint)",
+      "rows": 9571,
+      "mae": 49.43,
+      "mape": 2.04,
+      "rmse": 71.34,
+      "bias_pct": 1.5
+    },
+    {
+      "split": "Train Jan-Apr, test May-Jun (like the real task)",
+      "variant": "Date x equipment only (final)",
+      "rows": 9571,
+      "mae": 41.05,
+      "mape": 1.7,
+      "rmse": 59.3,
+      "bias_pct": 1.07
+    },
+    {
+      "split": "Train Jan-Apr, test May-Jun (like the real task)",
+      "variant": "Date x equipment only + straight-line trend",
+      "rows": 9571,
+      "mae": 37.35,
+      "mape": 1.55,
+      "rmse": 54.12,
+      "bias_pct": -0.43
+    },
+    {
+      "split": "Train Jan-Jul, test Aug-Sep (like the real task)",
+      "variant": "Free (no constraint)",
+      "rows": 9297,
+      "mae": 34.24,
+      "mape": 1.48,
+      "rmse": 49.61,
+      "bias_pct": 0.6
+    },
+    {
+      "split": "Train Jan-Jul, test Aug-Sep (like the real task)",
+      "variant": "Date x equipment only (final)",
+      "rows": 9297,
+      "mae": 34.9,
+      "mape": 1.49,
+      "rmse": 51.01,
+      "bias_pct": 0.54
+    },
+    {
+      "split": "Train Jan-Jul, test Aug-Sep (like the real task)",
+      "variant": "Date x equipment only + straight-line trend",
+      "rows": 9297,
+      "mae": 84.28,
+      "mape": 3.62,
+      "rmse": 108.93,
+      "bias_pct": -3.41
+    }
+  ],
+  "calendar_average_mae": {
+    "Free (no constraint)": 42.47,
+    "Date x equipment only (final)": 42.13,
+    "Date x equipment only + straight-line trend": 52.13
+  },
+  "quote_signal_august": [
+    {
+      "split": "Train Jan-Jul, test Aug",
+      "variant": "Final model (no quote_signal)",
+      "rows": 4691,
+      "mae": 33.03,
+      "mape": 1.43,
+      "rmse": 48.04,
+      "bias_pct": 0.4
+    },
+    {
+      "split": "Train Jan-Jul, test Aug",
+      "variant": "Final model + quote_signal",
+      "rows": 4691,
+      "mae": 83.68,
+      "mape": 4.17,
+      "rmse": 114.88,
+      "bias_pct": 1.74
+    }
+  ],
+  "quarter_end_rise": [
+    {
+      "variant": "Free (no constraint)",
+      "quarter": 1,
+      "day_1": 796.2,
+      "day_28": 818.68,
+      "rise_pct": 2.82
+    },
+    {
+      "variant": "Free (no constraint)",
+      "quarter": 2,
+      "day_1": 816.95,
+      "day_28": 836.76,
+      "rise_pct": 2.43
+    },
+    {
+      "variant": "Free (no constraint)",
+      "quarter": 3,
+      "day_1": 819.68,
+      "day_28": 839.28,
+      "rise_pct": 2.39
+    },
+    {
+      "variant": "Free (no constraint)",
+      "quarter": 4,
+      "day_1": 835.39,
+      "day_28": 844.02,
+      "rise_pct": 1.03
+    },
+    {
+      "variant": "Date x equipment only (final)",
+      "quarter": 1,
+      "day_1": 791.18,
+      "day_28": 811.77,
+      "rise_pct": 2.6
+    },
+    {
+      "variant": "Date x equipment only (final)",
+      "quarter": 2,
+      "day_1": 809.82,
+      "day_28": 831.66,
+      "rise_pct": 2.7
+    },
+    {
+      "variant": "Date x equipment only (final)",
+      "quarter": 3,
+      "day_1": 816.92,
+      "day_28": 838.95,
+      "rise_pct": 2.7
+    },
+    {
+      "variant": "Date x equipment only (final)",
+      "quarter": 4,
+      "day_1": 835.7,
+      "day_28": 857.45,
+      "rise_pct": 2.6
+    }
+  ]
+}
